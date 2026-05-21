@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Smart Traffic Signal Optimization icon</title>
+  <rect width="512" height="512" rx="96" fill="#0b1020"/>
+  <path d="M256 48v416M80 256h352" stroke="#26344f" stroke-width="72" stroke-linecap="round"/>
+  <rect x="196" y="116" width="120" height="280" rx="38" fill="#111827" stroke="#00f5ff" stroke-width="10"/>
+  <circle cx="256" cy="188" r="34" fill="#ff3b69"/>
+  <circle cx="256" cy="256" r="34" fill="#ffbd2e"/>
+  <circle cx="256" cy="324" r="34" fill="#00ff88"/>
+</svg>

@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, make_response, render_template, send_from_directory
 import networkx as nx
 import random
 import threading
@@ -80,6 +80,8 @@ class Sim:
         self.phases = {}
         for road, color in coloring.items():
             self.phases.setdefault(color, []).append(road)
+        self.pedestrian_phase = max(self.phases.keys(), default=-1) + 1
+        self.phases[self.pedestrian_phase] = []
         self.phase_keys = list(self.phases.keys())
         self.cars = []
         self.cars_passed = 0
@@ -138,17 +140,21 @@ class Sim:
 
             current_phase = self.phase_keys[self.current_phase_index]
             active_roads = self.phases[current_phase]
-            delay = 3 + max(self.density[road] for road in active_roads)
+            delay = self.phase_delay(active_roads)
 
             # Discrete Maths (Finite State Transition): move to next phase state after delay.
             if time.time() - self.last_switch > delay:
-                self.current_phase_index = (self.current_phase_index + 1) % len(self.phase_keys)
-                self.last_switch = time.time()
-                self.priority_road = None
-                self.priority_message = "No priority active"
-                self.density = self.drift_density()
-                current_phase = self.phase_keys[self.current_phase_index]
-                active_roads = self.phases[current_phase]
+                clearing_cars = any(0 < car["progress"] < PASS_PROGRESS for car in self.cars)
+                if clearing_cars:
+                    self.priority_message = "Intersection clearance active"
+                else:
+                    self.current_phase_index = (self.current_phase_index + 1) % len(self.phase_keys)
+                    self.last_switch = time.time()
+                    self.priority_road = None
+                    self.priority_message = "No priority active"
+                    self.density = self.drift_density()
+                    current_phase = self.phase_keys[self.current_phase_index]
+                    active_roads = self.phases[current_phase]
 
             now = time.time()
             for car in self.cars:
@@ -163,6 +169,11 @@ class Sim:
                     car["passed"] = True
 
             self.cars = [car for car in self.cars if car["progress"] < EXIT_PROGRESS]
+
+    def phase_delay(self, active_roads):
+        if not active_roads:
+            return 5
+        return 3 + max(self.density[road] for road in active_roads)
 
     def choose_spawn_road(self):
         candidates = [road for road in self.roads if self.waiting_count(road) < self.queue_cap_for_road(road)]
@@ -220,7 +231,7 @@ class Sim:
             active_roads = list(self.phases[current_phase])
             # Discrete Maths (Set Partition): roads split into active and inactive sets.
             inactive_roads = [road for road in self.roads if road not in active_roads]
-            delay = 3 + max(self.density[road] for road in active_roads)
+            delay = self.phase_delay(active_roads)
             if self.running:
                 remaining = int(delay - (time.time() - self.last_switch))
             elif self.paused_remaining is not None:
@@ -254,12 +265,17 @@ class Sim:
             elapsed_time = round(time.time() - self.start_time, 1) if self.start_time else 0
             throughput = round((self.cars_passed / elapsed_time) * 60, 1) if elapsed_time > 0 else 0
             average_wait = round(self.total_wait_time / self.wait_samples, 1) if self.wait_samples else 0
-            phase_text = " + ".join(active_roads)
-            blocked_text = " + ".join(inactive_roads)
-            phase_explanation = (
-                f"{phase_text} are green because they share one graph-coloring phase. "
-                f"{blocked_text} stay red because they conflict with at least one active road."
-            )
+            if active_roads:
+                phase_text = " + ".join(active_roads)
+                blocked_text = " + ".join(inactive_roads)
+                phase_explanation = (
+                    f"{phase_text} are green because they share one graph-coloring phase. "
+                    f"{blocked_text} stay red because they conflict with at least one active road."
+                )
+            else:
+                phase_explanation = (
+                    "Pedestrian crossing phase: every vehicle signal is red so foot traffic can cross safely."
+                )
 
             return {
                 "cars": [
@@ -318,7 +334,7 @@ class Sim:
                 if self.paused_remaining is not None:
                     current_phase = self.phase_keys[self.current_phase_index]
                     active_roads = self.phases[current_phase]
-                    delay = 3 + max(self.density[road] for road in active_roads)
+                    delay = self.phase_delay(active_roads)
                     self.last_switch = now - max(0, delay - self.paused_remaining)
                     self.paused_remaining = None
                 else:
@@ -331,7 +347,7 @@ class Sim:
             if self.running:
                 current_phase = self.phase_keys[self.current_phase_index]
                 active_roads = self.phases[current_phase]
-                delay = 3 + max(self.density[road] for road in active_roads)
+                delay = self.phase_delay(active_roads)
                 self.paused_remaining = max(0, delay - (time.time() - self.last_switch))
             self.running = False
 
@@ -410,7 +426,17 @@ threading.Thread(target=sim_loop, daemon=True).start()
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    response = make_response(render_template("index.html"))
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return response
+
+
+@app.route("/sw.js")
+def service_worker():
+    response = make_response(send_from_directory(app.static_folder, "sw.js"))
+    response.headers["Service-Worker-Allowed"] = "/"
+    response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 @app.route("/api/state")
