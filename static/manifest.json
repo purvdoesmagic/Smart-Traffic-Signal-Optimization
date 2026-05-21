@@ -1,0 +1,16 @@
+{
+  "short_name": "SmartTraffic",
+  "name": "Smart Traffic Signal Optimization Operations Deck",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0b0c10",
+  "theme_color": "#1f2833",
+  "display": "standalone",
+  "orientation": "portrait"
+}
