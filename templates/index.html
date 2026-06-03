@@ -6,7 +6,7 @@
     <title>Smart Traffic Signal Optimization Operations Deck</title>
 
     <!-- PWA Link -->
-    <link rel="manifest" href="../static/manifest.json">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1f2833">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -158,6 +158,19 @@
 
         <!-- Column 3: Analytics & Math Core -->
         <div class="sidebar right-sidebar">
+            <div class="panel" id="discrete-math-panel">
+                <h2>Discrete Math Model</h2>
+                <div class="graph-canvas-wrap">
+                    <canvas id="graph-canvas"></canvas>
+                    <div id="graph-tooltip" class="graph-tooltip"></div>
+                </div>
+                <div class="graph-details" id="graph-details">
+                    <div class="graph-line" id="phase-groups">Nodes</div>
+                    <div class="graph-line" id="conflict-edges">Edges</div>
+                    <div class="graph-line" id="phase-explanation">Explanation</div>
+                </div>
+            </div>
+
             <div class="panel">
                 <h2>Real-time Performance Comparison</h2>
                 <div class="comparison-table-wrap">

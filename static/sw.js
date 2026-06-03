@@ -1,8 +1,9 @@
 const CACHE_NAME = "smart-traffic-v6";
 const ASSETS = [
+  "/",
   "/static/styles.css",
   "/static/app.js",
-  "/static/manifest.json",
+  "/manifest.json",
   "/static/icon.svg"
 ];
 

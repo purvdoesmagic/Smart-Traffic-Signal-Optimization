@@ -488,5 +488,17 @@ def set_scenario(scenario_key):
     return jsonify({"ok": sim.apply_scenario(scenario_key)})
 
 
+@app.route("/sw.js")
+def serve_sw():
+    response = make_response(send_from_directory("static", "sw.js"))
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
+@app.route("/manifest.json")
+def serve_manifest():
+    return send_from_directory("static", "manifest.json")
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, threaded=True)
