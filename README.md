@@ -1,5 +1,7 @@
 # 🚦 Smart Traffic Signal Optimization Engine
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Play_Now-brightgreen?style=for-the-badge)](https://smart-traffic-signal-optimization.onrender.com)
+
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
 ![Flask](https://img.shields.io/badge/flask-2.0+-lightgrey.svg)
