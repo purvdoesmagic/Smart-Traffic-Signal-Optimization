@@ -9,6 +9,9 @@
 
 An advanced, highly interactive **Traffic Signal Control System** that leverages **Discrete Mathematics (Graph Coloring)** to optimize traffic flow, reduce congestion, and prioritize emergency vehicles. This project serves as a showcase of applying theoretical computer science concepts to real-world infrastructure problems.
 
+### 🌐 Live Deployment
+**Play with the live simulation here:** [https://smart-traffic-signal-optimization.onrender.com](https://smart-traffic-signal-optimization.onrender.com)
+
 ---
 
 ## 🌟 The Problem it Solves
