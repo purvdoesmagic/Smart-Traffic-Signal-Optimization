@@ -1,6 +1,6 @@
 # 🚦 Smart Traffic Signal Optimization Engine
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Play_Now-brightgreen?style=for-the-badge)](https://smart-traffic-signal-optimization.onrender.com)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Play_Now-brightgreen?style=for-the-badge)](https://smart-traffic-signal-optimization.vercel.app)
 
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
@@ -10,7 +10,7 @@
 An advanced, highly interactive **Traffic Signal Control System** that leverages **Discrete Mathematics (Graph Coloring)** to optimize traffic flow, reduce congestion, and prioritize emergency vehicles. This project serves as a showcase of applying theoretical computer science concepts to real-world infrastructure problems.
 
 ### 🌐 Live Deployment
-**Play with the live simulation here:** [https://smart-traffic-signal-optimization.onrender.com](https://smart-traffic-signal-optimization.onrender.com)
+**Play with the live simulation here:** [https://smart-traffic-signal-optimization.vercel.app](https://smart-traffic-signal-optimization.vercel.app)
 
 ---
 
